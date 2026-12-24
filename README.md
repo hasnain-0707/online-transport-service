@@ -1,114 +1,128 @@
 # Online Transport Service
 
-An initial Final Year Project (FYP) for a web-based transport service connecting passengers with local drivers in Bhakkar, Pakistan. The current version provides a simple project introduction screen and a starter backend; booking and account features are planned for later development.
+A web-based transport service connecting passengers in **Bhakkar, Pakistan**
+with local car, rickshaw and bike drivers — built around **fare negotiation**:
+the passenger offers their own fare, drivers accept it or counter-offer, and
+the passenger chooses a driver by rating, vehicle and fare. The final fare is
+agreed before the ride and paid to the driver directly in cash.
 
-## Current Project Stage
+Final Year Project (FYP) by **Hasnain Tahir**.
 
-- React frontend initialized with a centered project title and description.
-- Express backend initialized with a health-check endpoint.
-- Frontend production build and lint checks pass.
-- User accounts, ride booking, and database integration are not implemented yet.
-- GitHub push and proof-of-work screenshots/recording still need to be completed.
+## Features (Phase 1 — implemented)
 
-## Technology Stack
+- **Passenger accounts** — register/login with mobile number and password.
+- **Driver accounts** — vehicle type (car / rickshaw / bike), model and number
+  plate; account stays *pending* until the admin approves it; online/offline toggle.
+- **Fare negotiation (core)** — suggested fare from approximate distance ×
+  per-km rate, passenger offers their own fare, online drivers with a matching
+  vehicle see the route and fare before responding, accept or counter-offer
+  with arrival minutes, or skip with no penalty.
+- **Driver choice** — passenger compares offers (driver name, rating, vehicle,
+  plate, arrival time, fare) and chooses one; other offers close automatically.
+- **Ride status flow** — searching → confirmed → driver on way → arrived →
+  in progress → completed; cancellation by passenger or driver with a reason.
+- **WhatsApp contact** — after a driver is chosen, a WhatsApp button opens a
+  chat with the driver's real registered number, ride details prefilled.
+  Phone numbers are only shared after a driver is chosen.
+- **Ratings** — passenger and driver rate each other (1–5 stars + comment)
+  after a completed ride; ratings show on future offers.
+- **Driver dashboard** — open requests, active ride, completed rides,
+  earnings total, rating.
+- **Admin panel** — approve/reject drivers, edit suggested-fare rates, view
+  all passengers/drivers/rides, download a JSON backup.
+- **Locations** — Bhakkar areas (Bhakkar City, Darya Khan, Mankera, Kallur Kot,
+  Behal, Sarai Muhajir, Railway Station, DHQ Hospital, University of Bhakkar
+  area, Jhang Road) plus city-to-city destinations (Mianwali, Layyah,
+  Dera Ismail Khan, Jhang, Faisalabad, Multan), with a free-text pickup detail.
+- **Classroom demo** — admin can add clearly labelled **DEMO drivers** who
+  auto-offer on new requests so the bidding flow can be shown on one screen.
+  They are opt-in only, never auto-seeded, and removable in one click.
+  No fake drivers, rides, stats or testimonials exist by default.
+
+## Run it (sab se asaan tareeqa)
+
+1. Agar repo pehle se computer par hai to us folder mein `git pull` karein,
+   warna clone karein:
+   `git clone https://github.com/hasnain-0707/online-transport-service.git`
+2. Folder khol kar **`START.bat`** par double-click karein.
+   Pehli dafa packages khud install ho jayenge, phir backend aur website
+   start ho kar browser mein khul jayegi.
+3. Website: **http://localhost:5176** · Backend API: **http://localhost:5000**
+
+Koi database ya `.env` setup nahi chahiye — data `backend/data/db.json`
+mein save hota hai (ye file GitHub par nahi jati).
+
+### Admin login
+
+Website par **Login → Admin** tab mein password likhein.
+Local default password: `admin123`
+
+> ⚠️ Ye sirf apne computer ke liye hai. Website ko online (deploy) karne se
+> pehle backend mein `ADMIN_PASSWORD` environment variable set karke apna
+> mazboot password rakhein, warna koi bhi admin panel khol sakta hai.
+
+### Teacher ko demo dikhana hai?
+
+1. Admin login karke **"Add demo drivers (for presentation)"** dabayein.
+2. Logout karke ek passenger account banayein aur ride book karein —
+   DEMO driver ki offer khud aa jayegi, aap driver choose karke pura flow
+   dikha sakte hain.
+3. Demo ke baad admin panel se **"Remove demo drivers"** kar dein.
+
+## Manual run (without START.bat)
+
+```bash
+cd backend && npm install && npm start     # API on http://localhost:5000
+cd frontend && npm install && npm run dev  # Website on http://localhost:5176
+```
+
+## Technology stack
 
 | Area | Technology |
 | --- | --- |
-| Frontend | React, JavaScript, CSS, Vite |
-| Backend | Node.js, Express |
-| Planned database | MongoDB (Mongoose dependency is present; database connection is not configured yet) |
-| Development tools | Visual Studio Code, Git, npm |
+| Frontend | React, Vite, CSS (responsive, mobile-first) |
+| Backend | Node.js, Express (REST API) |
+| Data (local) | JSON file store behind a small data layer (`backend/store.js`) |
+| Data (deployment) | MongoDB Atlas — planned, see below |
+| Auth | Mobile number + hashed password (scrypt), session tokens |
 
-Bootstrap is not currently installed or used. See [the implementation plan](docs/implementation-plan.md) for the proposed project architecture and future scope.
-
-## Project Structure
+## Project structure
 
 ```text
 online-transport-service/
-├── backend/
-│   ├── config/
-│   ├── controllers/
-│   ├── middleware/
-│   ├── models/
-│   ├── routes/
-│   ├── package.json
-│   └── server.js
-├── docs/
-│   └── implementation-plan.md
+├── START.bat                  # one-click run on Windows
 ├── frontend/
-│   ├── public/
-│   ├── src/
-│   │   ├── assets/
-│   │   ├── App.css
-│   │   ├── App.jsx
-│   │   ├── index.css
-│   │   └── main.jsx
-│   ├── index.html
-│   ├── package.json
-│   └── vite.config.js
-└── README.md
+│   └── src/                   # App.jsx (all screens), api.js, index.css
+├── backend/
+│   ├── server.js              # API: auth, rides, offers, ratings, admin
+│   ├── store.js               # JSON data layer
+│   ├── locations.js           # Bhakkar areas + suggested-fare calculation
+│   └── data/db.json           # runtime data (gitignored, created on first run)
+└── docs/
+    └── implementation-plan.md # original plan + implementation status
 ```
 
-## Prerequisites
+## Deployment (next step, not done yet)
 
-- Node.js and npm
-- Git
-- A code editor such as Visual Studio Code
+Planned: frontend on **Vercel**, backend on **Render**, database on
+**MongoDB Atlas**.
 
-MongoDB will be needed when database integration is implemented. The current starter backend does not require a database connection to run.
+Before deploying:
 
-## Setup and Run Locally
+1. Replace the JSON store with MongoDB Atlas (the data layer in
+   `backend/store.js` is the single place to change). A JSON file on a
+   hosted server can reset on restart/redeploy, so real accounts and rides
+   must not live there.
+2. Set `ADMIN_PASSWORD` (strong password) in the backend host's environment
+   variables.
+3. Set `VITE_API_URL` on the frontend host to the deployed backend URL.
+4. Back up data from the admin panel (**Download backup**) before redeploying.
 
-Install dependencies in each application directory:
+## Phase 2 (planned, not built)
 
-```bash
-cd frontend
-npm install
-cd ../backend
-npm install
-```
-
-Start the frontend and backend in separate terminals from the project root:
-
-```bash
-cd frontend
-npm run dev
-```
-
-```bash
-cd backend
-npm run dev
-```
-
-Open the local URL printed by Vite in the frontend terminal. The backend listens on port `5000` by default; set the `PORT` environment variable to use a different port.
-
-Check that the backend is running by opening:
-
-```text
-http://localhost:5000/api/health
-```
-
-The endpoint returns a JSON message confirming that the starter backend is running. The frontend and backend are not connected yet.
-
-## Frontend Checks
-
-Run these commands from the `frontend/` directory:
-
-```bash
-npm run build
-npm run lint
-```
-
-## Planned Work
-
-- Connect the backend to MongoDB.
-- Implement passenger and driver accounts and profiles.
-- Add ride requests, booking status, and booking history.
-- Develop administration and driver availability features.
-- Add testing and deployment after core functionality is complete.
-- Capture screenshots or a short recording of the local project and Git workflow for assignment evidence.
+Live GPS tracking, SMS OTP login, online payment, official driver
+verification, parcel/freight services, and map-based pickup pin selection.
 
 ## Developer
 
-
- Hasnian Tahir
+Hasnain Tahir — https://github.com/hasnain-0707

@@ -220,3 +220,27 @@ After deployment, the complete system will be tested online to ensure that users
 **Conclusion:**
 
 The Online Transport Service aims to provide a modern, convenient, and reliable transportation platform for the people of Bhakkar. It will simplify the ride booking process, connect passengers with drivers, and improve access to local transportation through web technology.
+---
+
+## Implementation Status (updated 2026-12-24)
+
+Phase 1 is implemented and tested:
+
+- Passenger and driver registration/login (hashed passwords, session tokens).
+- Driver vehicle registration (car / rickshaw / bike), admin approval, online/offline toggle.
+- Fare-negotiation flow: suggested fare from approximate distance and per-km rates,
+  passenger offers their own fare, drivers accept or counter-offer with arrival minutes,
+  passenger chooses a driver by rating, vehicle and fare.
+- Ride status flow: searching → confirmed → driver on way → arrived → in progress → completed,
+  with cancellation by passenger or driver.
+- WhatsApp contact button after a driver is chosen (driver's real registered number).
+- Two-way ratings after a completed ride; driver earnings total.
+- Admin panel: driver approval, fare-rate editing, all users/rides, JSON backup export,
+  and opt-in labelled DEMO drivers for classroom presentation (removable, never auto-seeded).
+- Bhakkar area list plus city-to-city destinations (Mianwali, Layyah, Dera Ismail Khan,
+  Jhang, Faisalabad, Multan). Distances/rates are approximate and editable by admin.
+- Data layer: JSON file store (`backend/data/db.json`, gitignored) so the project runs
+  locally with no database setup. MongoDB Atlas remains the deployment step.
+
+Phase 2 (not built yet): live GPS tracking, SMS OTP login, online payment,
+official driver verification, parcel/freight services, map-based pickup pin.
