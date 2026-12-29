@@ -39,15 +39,26 @@ Final Year Project (FYP) by **Hasnain Tahir**.
   They are opt-in only, never auto-seeded, and removable in one click.
   No fake drivers, rides, stats or testimonials exist by default.
 
-## Run it (sab se asaan tareeqa)
+## Run it (sab se asaan tareeqa — Vite)
 
 1. Agar repo pehle se computer par hai to us folder mein `git pull` karein,
    warna clone karein:
    `git clone https://github.com/hasnain-0707/online-transport-service.git`
-2. Folder khol kar **`START.bat`** par double-click karein.
-   Pehli dafa packages khud install ho jayenge, phir backend aur website
-   start ho kar browser mein khul jayegi.
-3. Website: **http://localhost:5176** · Backend API: **http://localhost:5000**
+2. Project ke root folder mein terminal khol kar pehli dafa:
+   ```bash
+   npm install
+   ```
+   Ye ek hi command frontend (Vite) aur backend dono ke packages
+   install kar degi.
+3. Phir project chalane ke liye:
+   ```bash
+   npm run dev
+   ```
+   Is se backend (port 5000) aur Vite website (port 5176) dono ek sath
+   start ho jayenge.
+4. Browser mein kholein: **http://localhost:5176**
+   Backend API: **http://localhost:5000**
+5. Band karne ke liye terminal mein `Ctrl + C` dabayein.
 
 Koi database ya `.env` setup nahi chahiye — data `backend/data/db.json`
 mein save hota hai (ye file GitHub par nahi jati).
@@ -69,11 +80,13 @@ Local default password: `admin123`
    dikha sakte hain.
 3. Demo ke baad admin panel se **"Remove demo drivers"** kar dein.
 
-## Manual run (without START.bat)
+## Scripts (root folder se)
 
 ```bash
-cd backend && npm install && npm start     # API on http://localhost:5000
-cd frontend && npm install && npm run dev  # Website on http://localhost:5176
+npm run dev           # backend (5000) + Vite website (5176) dono ek sath
+npm run dev:frontend  # sirf Vite website
+npm run dev:backend   # sirf backend API
+npm run build         # frontend ka production build
 ```
 
 ## Technology stack
@@ -90,8 +103,8 @@ cd frontend && npm install && npm run dev  # Website on http://localhost:5176
 
 ```text
 online-transport-service/
-├── START.bat                  # one-click run on Windows
-├── frontend/
+├── package.json               # root scripts: npm install, npm run dev
+├── frontend/                  # React + Vite (port 5176)
 │   └── src/                   # App.jsx (all screens), api.js, index.css
 ├── backend/
 │   ├── server.js              # API: auth, rides, offers, ratings, admin
